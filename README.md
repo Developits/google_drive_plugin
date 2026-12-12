@@ -1,94 +1,45 @@
-# Obsidian Sample Plugin
+# google_drive_plugin
 
-This is a sample plugin for Obsidian (https://obsidian.md).
+> **Status:** Unreleased Obsidian sample-plugin scaffold. The current source does **not** contain Google Drive authentication, API calls, synchronization, upload, or download functionality.
 
-This project uses TypeScript to provide type checking and documentation.
-The repo depends on the latest plugin API (obsidian.d.ts) in TypeScript Definition format, which contains TSDoc comments describing what it does.
+This repository currently demonstrates basic Obsidian plugin APIs in TypeScript. It should be treated as a starting scaffold, not as a usable Google Drive plugin.
 
-This sample plugin demonstrates some of the basic functionality the plugin API can do.
-- Adds a ribbon icon, which shows a Notice when clicked.
-- Adds a command "Open Sample Modal" which opens a Modal.
-- Adds a plugin setting tab to the settings page.
-- Registers a global click event and output 'click' to the console.
-- Registers a global interval which logs 'setInterval' to the console.
+## Current sample behavior
 
-## First time developing plugins?
+- Adds a dice ribbon icon that displays an Obsidian notice.
+- Adds a status-bar item.
+- Registers a simple modal command and an editor command that replaces the current selection.
+- Registers a conditional command available when a Markdown view is active.
+- Provides one persisted text setting.
+- Logs document click events and a five-minute interval to the developer console.
 
-Quick starting guide for new plugin devs:
+## Project layout
 
-- Check if [someone already developed a plugin for what you want](https://obsidian.md/plugins)! There might be an existing plugin similar enough that you can partner up with.
-- Make a copy of this repo as a template with the "Use this template" button (login to GitHub if you don't see it).
-- Clone your repo to a local development folder. For convenience, you can place this folder in your `.obsidian/plugins/your-plugin-name` folder.
-- Install NodeJS, then run `npm i` in the command line under your repo folder.
-- Run `npm run dev` to compile your plugin from `main.ts` to `main.js`.
-- Make changes to `main.ts` (or create new `.ts` files). Those changes should be automatically compiled into `main.js`.
-- Reload Obsidian to load the new version of your plugin.
-- Enable plugin in settings window.
-- For updates to the Obsidian API run `npm update` in the command line under your repo folder.
+- `main.ts` — sample plugin implementation.
+- `manifest.json` — still identifies the plugin as `sample-plugin` by `Obsidian`.
+- `package.json` — development and build scripts.
+- `esbuild.config.mjs` — bundles `main.ts` to `main.js`.
+- `version-bump.mjs` and `versions.json` — manifest-version maintenance.
+- `styles.css` — placeholder stylesheet.
 
-## Releasing new releases
+## Development
 
-- Update your `manifest.json` with your new version number, such as `1.0.1`, and the minimum Obsidian version required for your latest release.
-- Update your `versions.json` file with `"new-plugin-version": "minimum-obsidian-version"` so older versions of Obsidian can download an older version of your plugin that's compatible.
-- Create new GitHub release using your new version number as the "Tag version". Use the exact version number, don't include a prefix `v`. See here for an example: https://github.com/obsidianmd/obsidian-sample-plugin/releases
-- Upload the files `manifest.json`, `main.js`, `styles.css` as binary attachments. Note: The manifest.json file must be in two places, first the root path of your repository and also in the release.
-- Publish the release.
+Install the declared development dependencies, then use one of the repository scripts:
 
-> You can simplify the version bump process by running `npm version patch`, `npm version minor` or `npm version major` after updating `minAppVersion` manually in `manifest.json`.
-> The command will bump version in `manifest.json` and `package.json`, and add the entry for the new version to `versions.json`
-
-## Adding your plugin to the community plugin list
-
-- Check the [plugin guidelines](https://docs.obsidian.md/Plugins/Releasing/Plugin+guidelines).
-- Publish an initial version.
-- Make sure you have a `README.md` file in the root of your repo.
-- Make a pull request at https://github.com/obsidianmd/obsidian-releases to add your plugin.
-
-## How to use
-
-- Clone this repo.
-- Make sure your NodeJS is at least v16 (`node --version`).
-- `npm i` or `yarn` to install dependencies.
-- `npm run dev` to start compilation in watch mode.
-
-## Manually installing the plugin
-
-- Copy over `main.js`, `styles.css`, `manifest.json` to your vault `VaultFolder/.obsidian/plugins/your-plugin-id/`.
-
-## Improve code quality with eslint (optional)
-- [ESLint](https://eslint.org/) is a tool that analyzes your code to quickly find problems. You can run ESLint against your plugin to find common bugs and ways to improve your code. 
-- To use eslint with this project, make sure to install eslint from terminal:
-  - `npm install -g eslint`
-- To use eslint to analyze this project use this command:
-  - `eslint main.ts`
-  - eslint will then create a report with suggestions for code improvement by file and line number.
-- If your source code is in a folder, such as `src`, you can use eslint with this command to analyze all files in that folder:
-  - `eslint .\src\`
-
-## Funding URL
-
-You can include funding URLs where people who use your plugin can financially support it.
-
-The simple way is to set the `fundingUrl` field to your link in your `manifest.json` file:
-
-```json
-{
-    "fundingUrl": "https://buymeacoffee.com"
-}
+```sh
+npm install
+npm run dev
+npm run build
 ```
 
-If you have multiple URLs, you can also do:
+`npm run dev` starts the esbuild watch process. `npm run build` performs a TypeScript no-emit check and writes a minified CommonJS `main.js` bundle.
 
-```json
-{
-    "fundingUrl": {
-        "Buy Me a Coffee": "https://buymeacoffee.com",
-        "GitHub Sponsor": "https://github.com/sponsors",
-        "Patreon": "https://www.patreon.com/"
-    }
-}
-```
+## Before implementing or releasing
 
-## API Documentation
+- Replace the sample manifest ID, name, description, author, and funding metadata.
+- Rename the sample classes and commands.
+- Design and implement the intended Google Drive authorization, storage, synchronization, and error-handling behavior.
+- Add tests and review how credentials and tokens will be stored.
+- Produce and verify release artifacts; `main.js` is not tracked in the current repository.
 
-See https://github.com/obsidianmd/obsidian-api
+No release or deployment is currently published from this repository.
